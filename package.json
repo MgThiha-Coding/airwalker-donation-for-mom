@@ -1,0 +1,14 @@
+{
+  "name": "my-ts-project",
+  "version": "1.0.0",
+  "description": "A static memorial for Thin Thin Khaing",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node scripts/dev.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
