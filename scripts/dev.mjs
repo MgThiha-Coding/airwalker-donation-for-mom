@@ -21,9 +21,10 @@ const contentTypes = {
 };
 
 const host = '127.0.0.1';
-const port = 5173;
+const preferredPort = 5173;
+let port = preferredPort;
 
-createServer(async (request, response) => {
+const server = createServer(async (request, response) => {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
@@ -59,6 +60,22 @@ createServer(async (request, response) => {
     response.writeHead(500).end();
     console.error(error);
   }
-}).listen(port, host, () => {
-  console.log(`Memorial preview: http://${host}:${port}`);
 });
+
+server.on('listening', () => {
+  console.log(`Memorial preview: http://${host}:${server.address().port}`);
+});
+
+server.on('error', error => {
+  if (error.code === 'EADDRINUSE' && port === preferredPort) {
+    console.log(`Port ${preferredPort} is in use. Starting the preview on an available port.`);
+    port = 0;
+    server.listen(port, host);
+    return;
+  }
+
+  console.error(`Unable to start the memorial preview: ${error.message}`);
+  process.exitCode = 1;
+});
+
+server.listen(port, host);

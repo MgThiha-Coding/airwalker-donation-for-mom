@@ -203,7 +203,17 @@ html[lang="my"] :is(.story-paragraph, .story-list) { line-height: 2.05; }
 }
 
 .closing strong { font-weight: inherit; }
-.closing p + p { margin-top: .35rem; color: var(--accent); font-size: 1.35rem; }
+.closing > p + p { margin-top: .35rem; color: var(--accent); font-size: 1.35rem; }
+
+.footer-credit {
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font: 400 .875rem/1.6 var(--sans);
+  text-align: center;
+}
+
+.footer-credit strong { font-weight: 600; }
+.footer-credit p + p { margin-top: .2rem; }
 
 h1:lang(my) {
   font-family: var(--myanmar);

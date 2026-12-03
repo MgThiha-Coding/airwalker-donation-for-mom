@@ -137,6 +137,10 @@ function memorial(edition) {
       <footer class="closing"${lang}>
         <p><strong>${escape(closing.thanks)}</strong></p>
         <p><em>${escape(closing.signoff)}</em></p>
+        <div class="footer-credit">
+          <p><strong>Developed with love by Nathan James</strong></p>
+          <p><em>With love from her family.</em></p>
+        </div>
       </footer>
     </article>
   </main>`;
