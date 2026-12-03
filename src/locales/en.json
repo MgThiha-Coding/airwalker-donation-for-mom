@@ -1,0 +1,81 @@
+{
+  "opening": {
+    "title": "A Kindness That Lives On",
+    "subtitle": "Some kindness stays with us forever.",
+    "dedication": "In Loving Memory of Daw Thin Thin Khaing"
+  },
+  "sections": {
+    "help": {
+      "heading": "The Day We Asked for Help",
+      "date": "November 23, 2026",
+      "paragraphs": [
+        "November 23, 2026, was a hard day for our family.",
+        "Mom already had high blood pressure. That day it rose suddenly, and she lost consciousness after a blood vessel in her brain ruptured. She needed treatment, and we were struggling to pay for it on our own.",
+        "We posted on Facebook about what our family was facing and asked for help.",
+        "So many people understood and came forward to help. Some gave money. Others offered encouragement that helped our family get through those days.",
+        "I’ll never forget their kindness."
+      ]
+    },
+    "goodbye": {
+      "heading": "The Goodbye We Never Wanted",
+      "date": "November 24, 2026",
+      "paragraphs": [
+        "We did everything we could to save Mom. She passed away at 1:17 a.m. on November 24, 2026, the day of the Tazaungmon full moon.",
+        "Even though she’s gone, we’ll always remember the love and kindness of the people who stood by us then."
+      ]
+    },
+    "gift": {
+      "heading": "A Gift in Her Memory",
+      "date": "December 2026",
+      "status": "Donated & Installed",
+      "address": "65th Street (Between 38th Street and 39th Street), Maha Aung Myay Township, Mandalay, Myanmar.",
+      "paragraphs": [
+        "Mom lived with knee pain, so we decided to remember her by donating a Leg Swing (Air Walker), a piece of exercise equipment.",
+        "We donated the Air Walker to ကန်ပတ်လည်ကျောင်း, where it’s now installed. People come to the grounds in the mornings and evenings to relax and get some exercise. We hope it’s useful to everyone who spends time there.",
+        "We dedicate this gift to Mom and share its merit with her. May everyone who took part share equally in that merit.",
+        "Mom never got to use it herself. If it helps the people who use it, that will be a meaningful way for me to remember her."
+      ]
+    },
+    "health": {
+      "heading": "A Reminder to Take Care of Our Health",
+      "paragraphs": [
+        "What happened to Mom made me want to talk about high blood pressure.",
+        "You can have high blood pressure without noticing any symptoms. Skipping regular checks, living with high blood pressure without knowing it, or going without proper treatment can all put your health at risk.",
+        "Here are a few ways we can look after ourselves."
+      ],
+      "items": [
+        "Check your blood pressure regularly.",
+        "If you have high blood pressure, talk with your doctor and take any prescribed medication as directed.",
+        "Cut back on foods high in salt and choose healthier options.",
+        "Make time for regular physical activity and get enough rest."
+      ],
+      "after": [
+        "Get emergency medical help right away if you notice drooping on one side of the face, weakness on one side of the body, trouble speaking, or a sudden change in vision.",
+        "I hope that sharing Mom’s story helps others take better care of their health."
+      ]
+    },
+    "gratitude": {
+      "heading": "To Everyone Who Was There for Us",
+      "paragraphs": [
+        "Thank you to everyone who helped our family that day.",
+        "Whatever you gave, and however you helped, your kindness meant a great deal to us.",
+        "We made this site to remember your kindness and to tell the story of the gift we made in Mom’s memory.",
+        "We won’t see Mom again, but we hope this gift in her memory will go on helping others."
+      ]
+    }
+  },
+  "closing": {
+    "thanks": "Thank you for being part of our story.",
+    "signoff": "With love and gratitude."
+  },
+  "meta": {
+    "title": "In Loving Memory of Daw Thin Thin Khaing | A Kindness That Lives On",
+    "description": "A remembrance of Daw Thin Thin Khaing and a small act of kindness dedicated to her memory, with gratitude to everyone who supported the family."
+  },
+  "ui": {
+    "languages": "Website language",
+    "skip": "Skip to content",
+    "missing": "Page not found",
+    "return": "Return to the memorial"
+  }
+}

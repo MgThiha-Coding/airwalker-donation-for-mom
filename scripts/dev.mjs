@@ -2,12 +2,14 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { languages } from '../src/memorial.mjs';
 
 const directory = fileURLToPath(new URL('../dist/', import.meta.url));
 const missing = await readFile(resolve(directory, '404.html'));
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
@@ -35,7 +37,9 @@ createServer(async (request, response) => {
     return;
   }
 
-  const file = resolve(directory, pathname === '/' ? 'index.html' : `.${pathname}`);
+  const cleanPath = pathname.replace(/\/$/, '') || '/';
+  const edition = languages.find(({ path }) => path === cleanPath);
+  const file = resolve(directory, edition?.file ?? `.${pathname}`);
   const location = relative(directory, file);
   const sendMissing = () => response.writeHead(404, { 'Content-Type': contentTypes['.html'] }).end(missing);
   if (location === '..' || location.startsWith(`..${sep}`) || isAbsolute(location)) {

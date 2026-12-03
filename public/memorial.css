@@ -28,6 +28,7 @@
   --accent: #775a3d;
   --display: 'Cormorant Garamond', Georgia, serif;
   --sans: system-ui, 'Segoe UI', Arial, sans-serif;
+  --myanmar: 'Noto Sans Myanmar', 'Myanmar Text', Padauk, var(--sans);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -39,12 +40,15 @@ body {
   font: 400 1rem/1.65 var(--sans);
 }
 
+html[lang="my"] body { font-family: var(--myanmar); }
+
 h1, h2, p { margin: 0; }
 a { color: var(--accent); text-underline-offset: .2em; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .skip-link {
   position: absolute;
+  z-index: 2;
   top: .5rem;
   left: .5rem;
   padding: .65rem .9rem;
@@ -54,10 +58,67 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .skip-link:focus { transform: none; }
 
+.languages {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  max-width: 47rem;
+  margin: 0 auto;
+  padding: .5rem 1.25rem 0;
+  pointer-events: none;
+}
+
+.language-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .125rem;
+  max-width: 100%;
+  padding: .1875rem;
+  border: 1px solid #ded3c4;
+  border-radius: .75rem;
+  background: #faf6ef;
+  pointer-events: auto;
+}
+
+.languages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 .7rem;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  color: var(--muted);
+  font-size: .875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.languages a[aria-current="page"] {
+  border-color: #d6c4ad;
+  background: #eee4d6;
+  color: var(--ink);
+}
+
+.languages a:focus-visible { outline-offset: -3px; }
+
+@media (hover: hover) {
+  .languages a:not([aria-current]):hover {
+    background: #f2ebe0;
+    color: var(--ink);
+  }
+}
+
+a[lang="my"], span[lang="my"] { font-family: var(--myanmar); }
+a[lang="en"], span[lang="en"] { font-family: var(--sans); }
+
 .essay {
   max-width: 47rem;
   margin: 0 auto;
-  padding: 3.25rem 1.25rem 4rem;
+  padding: 1.65rem 1.25rem 4rem;
 }
 
 h1, h2 {
@@ -85,13 +146,14 @@ h1 {
   font-weight: 600;
 }
 
-.intro {
-  max-width: 34rem;
-  margin-top: .35rem;
-  color: var(--muted);
-}
+.dedication[lang="en"] { font-family: var(--sans); }
+
+.return-link { margin-top: .65rem; }
+.return-link a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .chapter { margin-top: 3rem; }
+
+#main, .chapter { scroll-margin-top: 4.5rem; }
 
 .chapter h2 {
   margin-bottom: .8rem;
@@ -108,13 +170,23 @@ h1 {
   font-size: .9375rem;
 }
 
-.chapter p[lang="my"] {
-  font: 400 1.0625rem/2.05 'Noto Sans Myanmar', 'Myanmar Text', Padauk, var(--sans);
+.chapter-address {
+  display: block;
+  margin-top: .15rem;
+  line-height: 1.8;
+}
+
+.story-paragraph, .story-list {
+  font-size: 1.0625rem;
+  line-height: 1.75;
   overflow-wrap: break-word;
 }
 
-.chapter p[lang="my"] + p { margin-top: .85rem; }
-.chapter span[lang="en"] { font-family: var(--sans); }
+html[lang="my"] :is(.story-paragraph, .story-list) { line-height: 2.05; }
+
+.story-paragraph + .story-paragraph { margin-top: .85rem; }
+.story-list { margin: .75rem 0 .85rem; padding-inline-start: 1.4rem; }
+.story-list li + li { margin-top: .35rem; }
 
 .essay img {
   display: block;
@@ -133,10 +205,19 @@ h1 {
 .closing strong { font-weight: inherit; }
 .closing p + p { margin-top: .35rem; color: var(--accent); font-size: 1.35rem; }
 
+h1:lang(my) {
+  font-family: var(--myanmar);
+  font-size: clamp(1.85rem, 6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
 @media (min-width: 48rem) {
-  .essay { padding: 5rem 2rem 5.5rem; }
+  .languages { padding: 1rem 2rem 0; }
+  .essay { padding: 2.2rem 2rem 5.5rem; }
   .chapter, .closing { margin-top: 3.6rem; }
-  .chapter p[lang="my"] { font-size: 1.125rem; }
+  .story-paragraph, .story-list { font-size: 1.125rem; }
   .subtitle { font-size: 1.75rem; }
   .closing { font-size: 1.85rem; }
 }
