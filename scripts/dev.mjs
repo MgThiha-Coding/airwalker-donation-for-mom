@@ -6,6 +6,7 @@ import { languages } from '../src/memorial.mjs';
 
 const directory = fileURLToPath(new URL('../dist/', import.meta.url));
 const missing = await readFile(resolve(directory, '404.html'));
+const routes = languages.flatMap(language => [language, language.fitness]);
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -39,8 +40,8 @@ const server = createServer(async (request, response) => {
   }
 
   const cleanPath = pathname.replace(/\/$/, '') || '/';
-  const edition = languages.find(({ path }) => path === cleanPath);
-  const file = resolve(directory, edition?.file ?? `.${pathname}`);
+  const route = routes.find(({ path }) => path === cleanPath);
+  const file = resolve(directory, route?.file ?? `.${pathname}`);
   const location = relative(directory, file);
   const sendMissing = () => response.writeHead(404, { 'Content-Type': contentTypes['.html'] }).end(missing);
   if (location === '..' || location.startsWith(`..${sep}`) || isAbsolute(location)) {

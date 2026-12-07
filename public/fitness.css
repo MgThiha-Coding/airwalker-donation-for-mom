@@ -1,0 +1,357 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+body[data-fitness] {
+  position: relative;
+  color-scheme: dark;
+  --fitness-bg: #090a0b;
+  --fitness-photo-bg: #14171a;
+  --fitness-line: #303438;
+  --fitness-text: #f4f5f5;
+  --fitness-muted: #b9bec4;
+  --fitness-accent: #c2d4e3;
+  --fitness-heading: 'Barlow Condensed', 'Arial Narrow', var(--sans);
+  --fitness-width: 75rem;
+  --fitness-gutter: clamp(1rem, 4vw, 2.5rem);
+  --fitness-header-height: 3.75rem;
+  --nav-background: #141619;
+  --nav-border: #40464d;
+  --nav-ink: #e6e9ed;
+  --nav-active: #eceff2;
+  --nav-active-ink: var(--fitness-bg);
+  --nav-focus: var(--fitness-accent);
+  background: var(--fitness-bg);
+  color: var(--fitness-text);
+}
+
+[data-fitness] a { color: var(--fitness-accent); }
+[data-fitness] :is(a, summary):focus-visible { outline-color: var(--fitness-accent); }
+[data-fitness] .skip-link { z-index: 4; background: var(--fitness-bg); }
+
+[data-fitness] .languages {
+  align-items: center;
+  max-width: var(--fitness-width);
+  min-height: var(--fitness-header-height);
+  padding: .3rem var(--fitness-gutter);
+  border-bottom: 1px solid var(--fitness-line);
+  background: var(--fitness-bg);
+}
+
+[data-fitness] .language-options {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+[data-fitness] .languages a {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  color: var(--fitness-muted);
+}
+
+[data-fitness] .languages a[aria-current="page"] {
+  border-color: var(--fitness-accent);
+  background: none;
+  color: var(--fitness-text);
+}
+
+@media (hover: hover) {
+  [data-fitness] .languages a:not([aria-current]):hover {
+    background: none;
+    color: var(--fitness-text);
+  }
+
+  [data-fitness] .fitness-action:hover { background: var(--fitness-accent); }
+}
+
+.fitness-main {
+  max-width: var(--fitness-width);
+  margin-inline: auto;
+  padding: 1.55rem var(--fitness-gutter) 3rem;
+}
+
+.fitness-home { display: none; }
+
+.fitness-main h2 {
+  font: 800 clamp(2.15rem, 5vw, 3.55rem)/.98 var(--fitness-heading);
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+
+.fitness-main h2:lang(my) {
+  font: 650 clamp(1.4rem, 3.7vw, 2.15rem)/1.65 var(--myanmar);
+  letter-spacing: 0;
+  text-wrap: wrap;
+}
+
+.fitness-main, .fitness-section { scroll-margin-top: 4.75rem; }
+
+.fitness-main > .fitness-section + .fitness-section {
+  margin-top: clamp(2.4rem, 7vw, 4.75rem);
+  padding-top: clamp(1.4rem, 4.3vw, 2.75rem);
+  border-top: 1px solid var(--fitness-line);
+}
+
+.fitness-hero {
+  display: grid;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.fitness-hero h1 {
+  font: 800 clamp(3.5rem, 14vw, 6rem)/.89 var(--fitness-heading);
+  letter-spacing: -.025em;
+  text-wrap: wrap;
+}
+
+.fitness-hero h1 span { display: block; }
+
+.fitness-hero h1 span:first-child {
+  font-family: inherit;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fitness-hero h1 span:last-child {
+  margin-top: .58rem;
+  color: var(--fitness-accent);
+  font: 600 clamp(1.75rem, 5vw, 2.65rem)/1.13 var(--sans);
+  letter-spacing: -.035em;
+}
+
+.fitness-hero h1:lang(my) span:last-child {
+  font: 650 clamp(1.45rem, 5vw, 2.2rem)/1.55 var(--myanmar);
+  letter-spacing: 0;
+}
+
+.fitness-intro p {
+  max-width: 38ch;
+  margin-top: 1rem;
+  color: var(--fitness-muted);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+[data-fitness] .fitness-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 46px;
+  margin-top: 1.15rem;
+  padding: .5rem .85rem;
+  background: var(--fitness-text);
+  color: var(--fitness-bg);
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fitness-action span { font: 700 1.1rem/1 var(--sans); }
+
+.fitness-main img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--fitness-photo-bg);
+}
+
+.fitness-hero-photo img {
+  height: clamp(15.5rem, 83vw, 25rem);
+  object-fit: cover;
+  object-position: 50% 74%;
+}
+
+.fitness-benefits-section {
+  display: grid;
+  gap: .9rem;
+}
+
+.fitness-benefit {
+  display: grid;
+  gap: .35rem;
+  padding-block: .95rem;
+  border-bottom: 1px solid var(--fitness-line);
+}
+
+.fitness-benefit:last-child { border-bottom: 0; }
+
+.fitness-benefit h3, .fitness-steps h3 {
+  margin: 0;
+  font-size: 1.075rem;
+  line-height: 1.4;
+}
+
+.fitness-benefit p, .fitness-steps p, .fitness-donation p {
+  color: var(--fitness-muted);
+  line-height: 1.7;
+}
+
+.fitness-main:lang(my) p { line-height: 1.95; }
+.fitness-main :is(.fitness-benefit h3, .fitness-steps h3):lang(my) { line-height: 1.7; }
+
+.fitness-guide {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.fitness-guide-photo img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 43%;
+  filter: saturate(.72);
+}
+
+.fitness-steps {
+  display: grid;
+  gap: .95rem;
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.fitness-steps li { padding-inline-start: .4rem; }
+.fitness-steps li + li { padding-top: .82rem; border-top: 1px solid var(--fitness-line); }
+.fitness-steps li::marker { color: var(--fitness-accent); font-weight: 700; }
+.fitness-steps p { margin-top: .35rem; }
+
+.fitness-donation {
+  display: grid;
+  align-items: center;
+  gap: 1rem;
+}
+
+.fitness-donation img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 74%;
+}
+
+.fitness-donation h2 { font-size: clamp(1.65rem, 4.5vw, 2.65rem); }
+.fitness-donation p { margin-top: .55rem; }
+.fitness-donation a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; }
+
+.fitness-map {
+  grid-column: 1 / -1;
+  border: 1px solid var(--fitness-line);
+  background: var(--fitness-photo-bg);
+  scroll-margin-top: 4.75rem;
+}
+
+.fitness-map-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem 1.25rem;
+  padding: .6rem .85rem;
+}
+
+.fitness-map-header p {
+  flex: 1 1 21rem;
+  margin: 0;
+  font-size: .9rem;
+}
+
+.fitness-map-header a {
+  padding-inline: .75rem;
+  border: 1px solid var(--fitness-line);
+  font-size: .875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.fitness-map-header a:hover { border-color: var(--fitness-accent); }
+
+.fitness-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(17rem, 55vw, 25rem);
+  border: 0;
+  border-top: 1px solid var(--fitness-line);
+  color-scheme: light;
+}
+
+.fitness-sources {
+  color: var(--fitness-muted);
+  font-size: .875rem;
+}
+
+.fitness-sources summary {
+  padding-block: .55rem;
+  color: var(--fitness-text);
+  cursor: pointer;
+}
+
+.fitness-sources p { margin-top: .65rem; }
+.fitness-sources p a { color: inherit; }
+
+[data-fitness] .mobile-page-nav a { color: var(--nav-ink); }
+[data-fitness] .mobile-page-nav a[aria-current="page"] { color: var(--nav-active-ink); }
+
+@media (min-width: 38rem) {
+  .fitness-benefit {
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    gap: 1rem;
+  }
+
+  .fitness-donation {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(1.25rem, 4vw, 3rem);
+  }
+}
+
+@media (min-width: 48rem) {
+  .fitness-main { padding-top: clamp(2rem, 4vw, 3.5rem); }
+
+  .fitness-home {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: max(var(--fitness-gutter), calc((100% - var(--fitness-width)) / 2 + var(--fitness-gutter)));
+    display: inline-flex;
+    gap: .5rem;
+    align-items: center;
+    height: var(--fitness-header-height);
+    font-size: .875rem;
+    text-decoration: none;
+  }
+
+  .fitness-home:hover { text-decoration: underline; }
+
+  .fitness-hero {
+    grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
+    gap: clamp(1.25rem, 4vw, 3.75rem);
+  }
+
+  .fitness-hero h1 { font-size: clamp(4rem, 7.4vw, 6.25rem); }
+  .fitness-hero-photo img { height: clamp(23rem, 40vw, 31rem); }
+
+  .fitness-guide {
+    grid-template:
+      'photo title' auto
+      'photo steps' 1fr
+      / minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: .9rem clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .fitness-guide h2 { grid-area: title; }
+  .fitness-steps { grid-area: steps; }
+  .fitness-guide-photo { grid-area: photo; }
+  .fitness-guide-photo img { height: clamp(22rem, 39vw, 32rem); }
+}
+
+@media (min-width: 60rem) {
+  .fitness-benefits-section {
+    grid-template-columns: minmax(0, .32fr) minmax(0, .68fr);
+    gap: clamp(1rem, 4vw, 3.25rem);
+  }
+
+  .fitness-benefit:first-child { padding-top: .12rem; }
+}

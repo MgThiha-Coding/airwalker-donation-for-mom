@@ -26,7 +26,7 @@ function rememberLanguage(language) {
 }
 
 function readingPosition() {
-  const sections = [...document.querySelectorAll('.chapter, .closing')];
+  const sections = [...document.querySelectorAll('.chapter, .closing, .fitness-section')];
   const section = sections.reverse().find(element => element.getBoundingClientRect().top <= 0);
   if (!section) return { y: window.scrollY };
 
@@ -126,7 +126,7 @@ window.addEventListener('popstate', () => {
 });
 
 const currentUrl = new URL(window.location.href);
-if (missing || currentUrl.pathname === '/') {
+if (missing || document.body.hasAttribute('data-default-edition')) {
   const explicit = missing && currentUrl.searchParams.get('lang');
   const link = links.find(item => item.lang === explicit) ?? preferredLanguageLink();
   changeLanguage(link, 'replaceState');

@@ -26,9 +26,14 @@
     },
     "gift": {
       "heading": "A Gift in Her Memory",
-      "date": "December 2026",
+      "date": "December 7, 2026",
       "status": "Donated & Installed",
       "address": "65th Street (Between 38th Street and 39th Street), Maha Aung Myay Township, Mandalay, Myanmar.",
+      "album": {
+        "heading": "Photos from the Donation",
+        "hint": "Select a photo to enlarge it.",
+        "close": "Close photo"
+      },
       "paragraphs": [
         "Mom lived with knee pain, so we decided to remember her by donating a Leg Swing (Air Walker), a piece of exercise equipment.",
         "We donated the Air Walker to ကန်ပတ်လည်ကျောင်း, where it’s now installed. People come to the grounds in the mornings and evenings to relax and get some exercise. We hope it’s useful to everyone who spends time there.",
@@ -68,12 +73,59 @@
     "thanks": "Thank you for being part of our story.",
     "signoff": "With love and gratitude."
   },
+  "fitness": {
+    "title": "Benefits",
+    "intro": "Move your feet in a smooth, back-and-forth stride for low-impact exercise that gets your heart and lungs working.",
+    "heroAlt": "A woman using an outdoor Air Walker in a public park",
+    "guideLink": "How to get started",
+    "homeLink": "Back to the memorial",
+    "entryLink": "Explore Air Walker benefits",
+    "benefitsHeading": "What it helps with",
+    "benefits": [
+      {
+        "title": "Heart and lung endurance",
+        "text": "A steady stride raises your heart rate and breathing. In a small study of older adults, an Air Walker at a moderate pace took about as much effort as brisk walking. Regular aerobic activity can help build endurance over time."
+      },
+      {
+        "title": "Lower impact on joints",
+        "text": "Your feet stay on the moving pedals, reducing the repeated landing impact you get from running. That makes it a lower-impact way to move your knees and ankles."
+      },
+      {
+        "title": "Leg movement",
+        "text": "Alternating the pedals uses muscles around your thighs and hips. A comfortable, controlled stride is a practical way to keep your legs moving."
+      },
+      {
+        "title": "Blood pressure and sleep",
+        "text": "Regular physical activity, including aerobic sessions on an Air Walker, can help lower blood pressure and improve sleep quality."
+      }
+    ],
+    "guideHeading": "Start with an easy stride",
+    "guideAlt": "An Air Walker user holding the rail with both feet on the pedals",
+    "steps": [
+      { "title": "Hold the rail", "text": "Grip the rail with both hands. Step onto the pedals one foot at a time and stand upright." },
+      { "title": "Keep the swing small", "text": "Move your feet back and forth in a slow, controlled rhythm. Start at a comfortable pace and increase the time gradually." },
+      { "title": "Let your breathing guide you", "text": "If you can talk but would find it hard to sing, you’re likely at moderate intensity. If knee or hip pain increases, stop and rest." }
+    ],
+    "locationHeading": "The Air Walker at ကန်ပတ်လည်ကျောင်း",
+    "locationText": "The donated Air Walker was installed on the grounds of ကန်ပတ်လည်ကျောင်း in Mandalay on December 7, 2026.",
+    "locationLink": "See the donation photos",
+    "mapTitle": "Location of Maha Kan Pat Le Monastery",
+    "mapLink": "Open in Google Maps",
+    "sourcesHeading": "Health sources",
+    "sources": ["Outdoor Air Walker intensity study", "Outdoor exercise and endurance study", "CDC benefits of physical activity", "CDC guide to measuring intensity", "Mayo Clinic guide to exercise and joint pain"],
+    "photoCredits": "Photography",
+    "meta": {
+      "title": "Air Walker Benefits | A Kindness That Lives On",
+      "description": "Explore the health benefits of an outdoor Air Walker, learn how to get started, and see the equipment donated in memory of Daw Thin Thin Khaing."
+    }
+  },
   "meta": {
     "title": "In Loving Memory of Daw Thin Thin Khaing | A Kindness That Lives On",
     "description": "A remembrance of Daw Thin Thin Khaing and a small act of kindness dedicated to her memory, with gratitude to everyone who supported the family."
   },
   "ui": {
     "languages": "Website language",
+    "pageNavigation": "Site pages",
     "skip": "Skip to content",
     "missing": "Page not found",
     "return": "Return to the memorial"
