@@ -6,7 +6,6 @@ const sourceDir = new URL('../src/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escape = value => value.replace(/[&<>"]/g, character => entities[character]);
-const analyticsMarkup = vercelAnalyticsMarkup();
 const urlFor = ({ path }) => path === '/' ? siteUrl : `${siteUrl}${path}`;
 const framingLanguage = code => code === 'my' ? ' lang="en"' : '';
 const editions = await Promise.all(languages.map(async language => {
@@ -93,25 +92,6 @@ function metadata(edition, variants, meta, photo) {
   <meta data-locale-meta property="og:image:alt" content="${escape(photo.alt[code])}">` : ''}`;
 }
 
-function vercelAnalyticsMarkup() {
-  const { VERCEL, VERCEL_OBSERVABILITY_CLIENT_CONFIG } = process.env;
-  if (VERCEL !== '1' && !VERCEL_OBSERVABILITY_CLIENT_CONFIG) return '';
-
-  let analytics;
-  try {
-    analytics = JSON.parse(VERCEL_OBSERVABILITY_CLIENT_CONFIG ?? '{}')?.analytics;
-  } catch {
-    // Use the standard endpoint when the build config cannot be read.
-  }
-  const scriptSrc = analytics?.scriptSrc || '/_vercel/insights/script.js';
-  const viewEndpoint = analytics?.viewEndpoint ? ` data-view-endpoint="${escape(analytics.viewEndpoint)}"` : '';
-  const eventEndpoint = analytics?.eventEndpoint ? ` data-event-endpoint="${escape(analytics.eventEndpoint)}"` : '';
-  return `<script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="${escape(scriptSrc)}"${viewEndpoint}${eventEndpoint}></script>`;
-}
-
 function page(edition, { content, fitness = false, missing = false }) {
   const { code, copy } = edition;
   const variants = fitness ? fitnessEditions : editions;
@@ -126,11 +106,18 @@ function page(edition, { content, fitness = false, missing = false }) {
   <meta name="google" content="notranslate">
   <meta name="googlebot" content="notranslate">
   <title>${escape(pageTitle)}</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WK0QPX03Y9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-WK0QPX03Y9');
+  </script>
   <link rel="icon" href="/forget_me_not.jpg" type="image/jpeg">
   <link rel="icon" href="/forget_me_not_rounded.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="/memorial.css">
   ${fitness ? '<link rel="stylesheet" href="/fitness.css">' : ''}
-  ${analyticsMarkup}
   <script type="module" src="/languages.js"></script>
   ${!missing && !fitness && donationAlbum.length ? '<script type="module" src="/album.js"></script>' : ''}
   ${missing ? '<meta name="robots" content="noindex">' : metadata(edition, variants, meta, fitness ? fitnessHero : sharePhoto)}
